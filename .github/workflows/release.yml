@@ -1,0 +1,79 @@
+name: Release
+
+# Runs when a version tag such as v1.0.0 is pushed. Builds both apps on GitHub's machines
+# and attaches the downloads to a new GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows packages
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build x64 and arm64
+        shell: pwsh
+        run: |
+          ./windows/build.ps1 -Arch x64 -Zip
+          ./windows/build.ps1 -Arch arm64 -Zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            windows/dist/*.zip
+            windows/dist/*.sha256
+
+  mac:
+    name: Mac package
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app
+        run: bash scripts/release-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: dist/*
+
+  publish:
+    name: Publish release
+    runs-on: ubuntu-latest
+    needs: [windows, mac]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          # Notes: the matching section of CHANGELOG.md, then the install help.
+          awk -v v="$VERSION" '
+            $0 ~ "^## " v " " { on=1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<'NOTES'
+
+          ## Downloads
+
+          - **Windows 10 or 11:** `Pixmark-VERSION-win-x64.zip` (or `-arm64` for ARM PCs). Unzip and double-click `Pixmark.exe`.
+          - **Mac (macOS 13 or later):** `Pixmark-VERSION-mac.zip`. Unzip and move Pixmark to Applications.
+
+          The apps are not signed yet, so Windows may show a SmartScreen warning (More info, then Run anyway)
+          and macOS may say it cannot check the app (System Settings, Privacy and Security, Open Anyway).
+          Each file has a `.sha256` checksum next to it. See the README for the full steps.
+          NOTES
+          sed -i "s/VERSION/$VERSION/g" notes.md
+          gh release create "$TAG" assets/* --title "Pixmark $VERSION" --notes-file notes.md

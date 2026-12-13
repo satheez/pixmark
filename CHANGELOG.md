@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-13)
 
 First release under the name **Pixmark** (earlier test builds were called SnapMark, Framenib and Nibmark).
 

@@ -29,9 +29,9 @@ how-to, or sending a quick "look at this" to a colleague.
 
 ## Install
 
-> **Status:** version 1.0.0 is not released yet, so there is nothing on the
-> [Releases](../../releases) page. Until then, build it yourself in a minute (below). Once a
-> release exists, download the file for your system there.
+Download the file for your system from the [Releases page](../../releases/latest). Both apps are
+free and need no account. They are not signed yet, so your computer shows a one-time warning
+on first launch (steps below).
 
 ### Windows 10 or 11
 
@@ -47,6 +47,16 @@ To build it yourself, install the [.NET 8 SDK](https://dotnet.microsoft.com/down
 `./windows/build.ps1` in PowerShell. The program is created in `windows/dist/x64`.
 
 ### Mac (macOS 13 or later)
+
+**Easiest: download it.**
+
+1. Download `Pixmark-1.0.0-mac.zip` from Releases, unzip it and drag **Pixmark** into Applications.
+2. Open it. macOS says it cannot check the app because it is not signed yet. Open
+   *System Settings → Privacy & Security*, scroll down, click **Open Anyway** next to Pixmark,
+   then confirm.
+3. On first launch allow **Screen Recording** (see below).
+
+**Or build it yourself:**
 
 ```bash
 xcode-select --install      # only once, if you have never installed developer tools
