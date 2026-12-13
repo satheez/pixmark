@@ -60,7 +60,7 @@ internal sealed class SettingsForm : Form
             try
             {
                 using (JsonDocument doc = JsonDocument.Parse(e.WebMessageAsJson))
-                    Handle(doc.RootElement);
+                    OnWebMessage(doc.RootElement);
             }
             catch (Exception ex)
             {
@@ -82,7 +82,7 @@ internal sealed class SettingsForm : Form
         });
     }
 
-    private void Handle(JsonElement m)
+    private void OnWebMessage(JsonElement m)
     {
         Prefs p = Store.Current;
         switch (WebHost.Str(m, "t"))

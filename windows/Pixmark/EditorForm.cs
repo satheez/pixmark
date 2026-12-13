@@ -76,7 +76,7 @@ internal sealed class EditorForm : Form
         }
     }
 
-    public static List<EditorForm> Shown() => Open.Where(f => f.Visible).ToList();
+    public static List<EditorForm> ShownEditors() => Open.Where(f => f.Visible).ToList();
 
     private async Task StartAsync()
     {
@@ -86,7 +86,7 @@ internal sealed class EditorForm : Form
             try
             {
                 using (JsonDocument doc = JsonDocument.Parse(e.WebMessageAsJson))
-                    Handle(doc.RootElement);
+                    OnWebMessage(doc.RootElement);
             }
             catch (Exception ex)
             {
@@ -100,7 +100,7 @@ internal sealed class EditorForm : Form
         view.CoreWebView2.Navigate("https://app.pixmark/editor.html");
     }
 
-    private void Handle(JsonElement m)
+    private void OnWebMessage(JsonElement m)
     {
         switch (WebHost.Str(m, "t"))
         {

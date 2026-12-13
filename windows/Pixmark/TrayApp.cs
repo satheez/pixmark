@@ -239,7 +239,7 @@ internal sealed class TrayApp : ApplicationContext
     /// <summary>Hides our own editors so they are not in the picture, and brings them back afterwards.</summary>
     private static async Task<List<EditorForm>> HideEditors()
     {
-        List<EditorForm> hidden = EditorForm.Shown();
+        List<EditorForm> hidden = EditorForm.ShownEditors();
         foreach (EditorForm f in hidden) f.Hide();
         Toast.Dismiss();
         // Give Windows time to stop drawing them.
