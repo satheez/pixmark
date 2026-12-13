@@ -1,0 +1,14 @@
+# Mac
+mac/build/
+# Windows
+windows/dist/
+windows/**/bin/
+windows/**/obj/
+*.user
+.vs/
+# Release output
+/dist/
+# Tools
+node_modules/
+.DS_Store
+Thumbs.db

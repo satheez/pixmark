@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    name: Editor and settings tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g playwright
+      - run: bash scripts/test-all.sh
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    needs: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build x64 and arm64
+        shell: pwsh
+        run: |
+          ./windows/build.ps1 -Arch x64 -Zip
+          ./windows/build.ps1 -Arch arm64 -Zip
+      - name: Start the app and check it stays up
+        shell: pwsh
+        run: |
+          $p = Start-Process ./windows/dist/x64/Pixmark.exe -ArgumentList '--background' -PassThru
+          Start-Sleep -Seconds 8
+          if ($p.HasExited) { throw "Pixmark exited early with code $($p.ExitCode)" }
+          $mb = [math]::Round((Get-Process -Id $p.Id).WorkingSet64 / 1MB, 1)
+          Write-Host "Idle working set: $mb MB"
+          Stop-Process -Id $p.Id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixmark-windows
+          path: |
+            windows/dist/*.zip
+            windows/dist/*.sha256
+
+  mac:
+    name: Mac build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: bash scripts/release-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixmark-mac
+          path: dist/*

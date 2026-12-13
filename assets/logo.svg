@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="140" y1="100" x2="880" y2="930" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14C8B4"/>
+      <stop offset="0.55" stop-color="#2F7BEA"/>
+      <stop offset="1" stop-color="#5B3FD6"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="100" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0B1650" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><rect x="100" y="100" width="824" height="520" fill="url(#gloss)"/></g>
+
+  <!-- capture frame: four corner brackets -->
+  <g fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 380V300a38 38 0 0 1 38-38H380"/>
+    <path d="M644 262H724a38 38 0 0 1 38 38V380"/>
+    <path d="M762 644V724a38 38 0 0 1-38 38H644"/>
+    <path d="M380 762H300a38 38 0 0 1-38-38V644"/>
+  </g>
+
+  <!-- pixel arrow: stair-step squares leading to one coral pixel -->
+  <g filter="url(#soft)" transform="translate(22 20)">
+    <g fill="#fff">
+      <rect x="318" y="570" width="76" height="76" rx="14" opacity="0.55"/>
+      <rect x="394" y="494" width="76" height="76" rx="14" opacity="0.75"/>
+      <rect x="470" y="418" width="76" height="76" rx="14" opacity="0.9"/>
+    </g>
+    <rect x="546" y="342" width="116" height="116" rx="22" fill="#FF6B57"/>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://app.pixmark https://cap.pixmark; img-src 'self' https://cap.pixmark data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' https://app.pixmark">
+<title>Pixmark</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar" role="toolbar" aria-label="Tools">
+    <div id="tools" class="group" role="radiogroup" aria-label="Drawing tools"></div>
+    <div class="sep"></div>
+    <div id="swatches" class="group" aria-label="Colours"></div>
+    <label class="color-custom" title="Custom colour"><input type="color" id="custom" value="#ff3b30"><span></span></label>
+    <label class="size" title="Line thickness">
+      <span>Size</span><input type="range" id="size" min="1" max="16" value="4">
+    </label>
+    <button id="fill" class="icon toggle" title="Fill shapes and text background" aria-pressed="false"></button>
+    <div class="sep"></div>
+    <div class="group">
+      <button id="undo" class="icon" title="Undo (Ctrl+Z)" disabled></button>
+      <button id="redo" class="icon" title="Redo (Ctrl+Y)" disabled></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="group">
+      <button id="ocr" class="icon" title="Copy text or QR code from the picture"></button>
+      <button id="pin" class="icon" title="Pin to screen"></button>
+      <button id="saveas" class="text" title="Save as… (Ctrl+Shift+S)">Save as…</button>
+      <button id="save" class="text" title="Save to your folder (Ctrl+S)">Save</button>
+      <button id="copy" class="text primary" title="Copy to clipboard (Ctrl+C)">Copy</button>
+    </div>
+  </header>
+
+  <main id="stage" tabindex="-1">
+    <div id="sheet">
+      <canvas id="base"></canvas>
+      <canvas id="ann"></canvas>
+    </div>
+  </main>
+
+  <footer id="status">
+    <span id="hint"></span>
+    <span class="spacer"></span>
+    <span id="info"></span>
+    <div class="zoom">
+      <button id="zoomOut" class="icon small" title="Zoom out (Ctrl+−)" aria-label="Zoom out">−</button>
+      <button id="zoomLabel" class="small" title="Fit to window (Ctrl+0)">100%</button>
+      <button id="zoomIn" class="icon small" title="Zoom in (Ctrl+=)" aria-label="Zoom in">+</button>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="modal" hidden>
+    <div class="dialog" role="alertdialog" aria-labelledby="mTitle" aria-describedby="mText">
+      <h2 id="mTitle">Keep your edits?</h2>
+      <p id="mText">This picture has changes that you have not copied or saved.</p>
+      <div class="buttons">
+        <button id="mCopy" class="text primary">Copy &amp; Close</button>
+        <button id="mSave" class="text">Save &amp; Close</button>
+        <button id="mCancel" class="text">Cancel</button>
+        <button id="mDiscard" class="text danger">Discard</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Pixmark Settings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="shell">
+  <nav id="nav" aria-label="Settings sections">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><strong>Pixmark</strong></div>
+    <button data-pane="general" aria-current="page">General</button>
+    <button data-pane="capture">Capture</button>
+    <button data-pane="shortcuts">Shortcuts</button>
+    <button data-pane="output">Output</button>
+    <button data-pane="about">About</button>
+  </nav>
+  <main id="content">
+    <section id="general" class="pane">
+      <h1>General</h1>
+      <div class="card">
+        <label class="row"><span class="text"><b>Open the editor after a capture</b><small>Turn off to only copy or save.</small></span><input type="checkbox" class="switch" data-key="openEditor"></label>
+        <label class="row"><span class="text"><b>Replace the previous unedited capture</b><small>Keeps one window instead of a pile.</small></span><input type="checkbox" class="switch" data-key="replaceOld"></label>
+        <label class="row"><span class="text"><b>Esc copies the picture and closes</b><small>Press Esc in the editor to finish quickly.</small></span><input type="checkbox" class="switch" data-key="escCopies"></label>
+      </div>
+      <div class="card">
+        <label class="row"><span class="text"><b>Start with Windows</b><small>Pixmark waits quietly in the tray.</small></span><input type="checkbox" class="switch" data-key="startWithWindows"></label>
+        <label class="row"><span class="text"><b>Keep recent captures</b><small>The last 20, so you can reopen one from the tray menu.</small></span><input type="checkbox" class="switch" data-key="keepHistory"></label>
+        <div class="row"><span class="text"><b>Recent captures</b></span><span class="actions"><button id="openHistory">Show folder</button><button id="clearHistory" class="danger">Delete all…</button></span></div>
+      </div>
+    </section>
+
+    <section id="capture" class="pane" hidden>
+      <h1>Capture</h1>
+      <div class="card">
+        <label class="row"><span class="text"><b>Include the mouse pointer</b></span><input type="checkbox" class="switch" data-key="captureCursor"></label>
+        <label class="row"><span class="text"><b>Copy to the clipboard automatically</b><small>Every capture is copied the moment it is taken.</small></span><input type="checkbox" class="switch" data-key="autoCopy"></label>
+        <label class="row"><span class="text"><b>Save to your folder automatically</b></span><input type="checkbox" class="switch" data-key="autoSave"></label>
+      </div>
+      <div class="card">
+        <label class="row"><span class="text"><b>Delayed capture</b><small>Time to open a menu or tooltip first.</small></span>
+          <select data-key="delaySeconds" data-number="1"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+        <label class="row"><span class="text"><b>Keep line breaks when copying text</b><small>For “Copy text from screen”.</small></span><input type="checkbox" class="switch" data-key="keepLineBreaks"></label>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="pane" hidden>
+      <h1>Shortcuts</h1>
+      <p class="lead">Click a shortcut, then press the keys you want. Esc cancels, Backspace clears.</p>
+      <div class="card" id="shortcutList"></div>
+      <div class="foot"><button id="resetShortcuts">Restore default shortcuts</button></div>
+    </section>
+
+    <section id="output" class="pane" hidden>
+      <h1>Output</h1>
+      <div class="card">
+        <div class="row"><span class="text"><b>Save folder</b><small id="folderPath"></small></span><span class="actions"><button id="chooseFolder">Choose…</button><button id="openFolder">Open</button></span></div>
+        <label class="row"><span class="text"><b>File format</b></span>
+          <select data-key="imageFormat"><option value="png">PNG (sharp, larger)</option><option value="jpg">JPEG (smaller)</option></select></label>
+        <label class="row stack"><span class="text"><b>File name</b><small>Use {date}, {time} and {n}.</small></span>
+          <input type="text" id="nameTemplate" spellcheck="false" maxlength="80"></label>
+        <div class="row"><span class="text"><b>Preview</b></span><code id="namePreview"></code></div>
+      </div>
+    </section>
+
+    <section id="about" class="pane" hidden>
+      <h1>About</h1>
+      <div class="card about">
+        <div class="mark big" aria-hidden="true"></div>
+        <div><h2>Pixmark</h2><p id="version">Version</p><p class="muted">Capture, mark up and share your screen. Everything stays on this PC.</p></div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="text"><b>Screen capture</b><small>Pixmark never sends pictures anywhere.</small></span><span class="pill ok">On this PC only</span></div>
+        <div class="row"><span class="text"><b>Text recognition</b><small>Uses Windows’ built-in text recognition.</small></span><span class="pill">Offline</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="core.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
