@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  Website: <a href="https://satheez.dev/apps/pixmark/">https://satheez.dev/apps/pixmark/</a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/editor.png" width="860" alt="The Pixmark editor: a screenshot with a red box, arrow, numbered circles, a text label and a blurred e-mail address">
 </p>
 
